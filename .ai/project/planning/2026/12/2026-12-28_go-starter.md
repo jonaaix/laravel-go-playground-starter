@@ -14,6 +14,7 @@ image and as an online workspace with Orbit.
 - [x] Local and production containers
 - [x] Tests and GitHub workflow
 - [ ] Run `compose.prod.orbit.yaml` against the released `1.3-go-orbit` image
+- [ ] Replace the own log page with the `laravel-go-log-viewer` package once it has a tagged release
 
 ## State
 
@@ -28,7 +29,8 @@ Orbit setup cannot start.
   the compose files as commented blocks.
 - **Three compose files.** Local, a finished build for production, and an online workspace with
   Orbit. A finished build cannot be edited on the server, which the Orbit setup is for.
-- **Own log page instead of a package.** It reads the daily JSON files. Page views are not
+- **Own log page until the package exists.** `laravel-go-log-viewer` takes it over, so projects
+  get updates with a version bump. The current page reads the daily JSON files. Page views are not
   logged (`LOG_LEVEL=info,web=warning`), otherwise they bury everything else.
 - **Left out on purpose:** Horizon, web push, PDF, countries and the other PHP-only packages.
 
