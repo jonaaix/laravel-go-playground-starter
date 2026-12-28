@@ -13,15 +13,15 @@ image and as an online workspace with Orbit.
 - [x] Log page
 - [x] Local and production containers
 - [x] Tests and GitHub workflow
-- [ ] Run `compose.prod.orbit.yaml` against the released `1.3-go-orbit` image
+- [ ] Run `compose.prod.orbit.yaml` on a server with a release key
 - [ ] Replace the own log page with the `laravel-go-log-viewer` package once it has a tagged release
 
 ## State
 
-The app, the local setup and the production image work. The images behind the setup are behind
-the repository: `ENABLE_REVERB_SERVER` and `1.3-go-orbit` exist in `laravel-aio-docker` and are
-not released yet. Until then live updates need `go run . reverb:start` in the container, and the
-Orbit setup cannot start.
+The app, the local setup and the production image work on the released `1.3-go`, live updates
+included. `1.3-go-orbit` is released and runs the starter on ARM; still open are Orbit itself, which
+needs a release key, and Intel/AMD. The Orbit chat button does not appear on the pages by itself: the
+image has no Nginx to add it, so the page template would have to load Orbit's `overlay.js`.
 
 ## Decisions
 
