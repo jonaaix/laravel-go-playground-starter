@@ -53,6 +53,7 @@ set_env APP_KEY "base64:$(openssl rand -base64 32)"
 set_env MEDIA_HASH_SALT "$(random_password)"
 set_env REVERB_APP_KEY "$(random_password)"
 set_env REVERB_APP_SECRET "$(random_password)"
+set_env REVERB_APP_ALLOWED_ORIGINS "$domain"
 set_env VITE_REVERB_HOST "ws.$domain"
 set_env VITE_REVERB_PORT 443
 set_env VITE_REVERB_SCHEME https
