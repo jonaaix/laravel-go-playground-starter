@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="{{.Props.locale}}" data-appearance="{{with .Props.shell}}{{.preferences.appearance}}{{else}}system{{end}}">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="csrf-token" content="{{csrfToken}}" />
+        <meta name="robots" content="noindex, nofollow" />
+
+        <link rel="icon" href="/favicon.ico" sizes="any">
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+        <script>
+            (() => {
+                const appearance = document.documentElement.dataset.appearance;
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+                document.documentElement.classList.toggle('dark', appearance === 'dark' || (appearance === 'system' && prefersDark));
+            })();
+        </script>
+
+        {{vite "resources/css/app.css" "resources/js/panel.js"}}
+        {{.Head}}
+    </head>
+    <body class="bg-white font-sans text-cape-neutral-900 antialiased dark:bg-cape-neutral-950 dark:text-cape-neutral-100">
+        {{.Body}}
+    </body>
+</html>
