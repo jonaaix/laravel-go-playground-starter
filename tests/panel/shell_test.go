@@ -10,6 +10,9 @@ import (
 	"app/database/factories"
 	"app/models"
 	"app/notifications"
+	"app/panel/dashboard"
+	"app/panel/modules"
+	"app/support/heroicons"
 )
 
 func TestEveryPageRendersInsideTheShell(t *testing.T) {
@@ -44,8 +47,10 @@ func TestTheSidebarCarriesOnlyThePinnedPages(t *testing.T) {
 	client.Get("/admin").
 		AssertProp("shell.navigation.0.label", "Dashboard").
 		AssertProp("shell.navigation.0.url", "/admin").
+		AssertProp("shell.navigation.0.icon", heroicons.Markup(dashboard.Page.Icon)).
 		AssertProp("shell.navigation.1.label", "Modules").
-		AssertProp("shell.navigation.1.url", "/admin/modules")
+		AssertProp("shell.navigation.1.url", "/admin/modules").
+		AssertProp("shell.navigation.1.icon", heroicons.Markup(modules.Page.Icon))
 }
 
 func TestAnUnknownAddressKeepsTheShell(t *testing.T) {

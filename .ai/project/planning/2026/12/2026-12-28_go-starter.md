@@ -33,6 +33,9 @@ image has no Nginx to add it, so the page template would have to load Orbit's `o
   get updates with a version bump. The current page reads the daily JSON files. Page views are not
   logged (`LOG_LEVEL=info,web=warning`), otherwise they bury everything else.
 - **Left out on purpose:** Horizon, web push, PDF, countries and the other PHP-only packages.
+- **Same sidebar look as the PHP starter.** Cape's `AppShell` gives the sidebar no surface and its
+  `NavTree` no icon colour of its own, so `resources/css/app.css` sets both. The icons reach
+  `NavTree` as definitions read from the server's icon markup, keyed by page address.
 
 ## Open
 
